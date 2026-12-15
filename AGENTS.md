@@ -1,0 +1,17 @@
+# AGENTS.md
+
+## Project Architecture
+- **Framework**: Astro 7 (Static Output) using AstroPaper v7. Check `src/content.config.ts`, `astro-paper.config.ts`, and `astro.config.ts` before editing schema or site config.
+- **Content**: Blog posts live in `src/content/posts/`; static pages (such as `about.md`) live in `src/content/pages/`.
+- **Portfolio & Comments**: Lightweight `/projects` page backed by `src/data/projects.ts`; vanilla-JS Giscus comments live in `src/components/Comments.astro` (configured in `src/data/giscus.ts` and mounted via `src/custom/PostEnd.astro`).
+- **Styling**: Tailwind CSS v4 (`src/styles/global.css`). Keep custom CSS minimal and use AstroPaper's CSS variables (`--background`, `--foreground`, `--accent`, `--border`).
+- **Math & Diagrams**:
+  - Inline math: `$E = mc^2$`; display math: `$$...$$` (build-time via `remark-math` + `rehype-katex` inside `astro.config.ts`'s `unified(...)` processor). Escape literal currency dollars (`\$`) in prose so two prices in one paragraph don't trigger math mode.
+  - Diagrams: Fenced ` ```mermaid ` blocks (`astro-mermaid` with `autoTheme: true`; `attachCopyButtons()` in `src/pages/posts/[...slug]/index.astro` excludes `pre.mermaid`).
+  - Schematics/waveforms/photos: Store optimized, EXIF-stripped `.svg` or `.webp` assets in `src/assets/images/<post-slug>/` and reference via relative Markdown paths (`../../assets/images/<post-slug>/<filename>`).
+- **Client-Side JS**: Keep client JS near zero—do not add React/Vue/heavy UI libraries. Any inline script (e.g., Giscus theme sync) must handle Astro `<ClientRouter />` soft navigations (`astro:page-load` / `astro:after-swap` / `data-astro-rerun`).
+
+## Engineering, Privacy & Publishing Guardrails
+- **Public repo hygiene**: Never commit `_inbox/`, unfinished `draft: true` posts, local machine paths (`C:\Users\...`), client/employer names, proprietary schematics, internal IP/MAC/serial data, or raw unoptimized photos with EXIF metadata.
+- **Config edits**: Always merge into `astro.config.ts`'s `unified(...)` processor and `integrations`—never overwrite AstroPaper's built-in plugins (`rehypeCallouts`, `rehypeInlineToc`, `rehypeTableWrapper`) or Shiki transformers.
+- **Verification**: Every change must pass `pnpm run build` (type-check + Astro static build + Pagefind indexing + `copy-pagefind.mjs`) cleanly on Windows before committing. Always ask before running `git commit` or `git push`.
