@@ -1,9 +1,9 @@
 export const GISCUS = {
-  enabled: false,
-  repo: "", // e.g. "salmanpy04/Personal_Blog"
-  repoId: "",
+  enabled: true,
+  repo: "waves-salman/Personal_Blog",
+  repoId: "R_kgDOWTuwlQ",
   category: "Announcements",
-  categoryId: "",
+  categoryId: "DIC_kwDOWTuwlc4DNjuL",
   mapping: "pathname",
   strict: "0",
   reactionsEnabled: "1",

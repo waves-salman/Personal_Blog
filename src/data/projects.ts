@@ -29,7 +29,7 @@ export const PROJECTS: Project[] = [
   //   category: "hardware",
   //   status: "in-progress",
   //   tags: ["kicad", "usb-pd", "power-electronics"],
-  //   repoUrl: "https://github.com/salmanpy04/<repo>",
+  //   repoUrl: "https://github.com/waves-salman/<repo>",
   //   postSlug: "usb-pd-bringup",
   // },
   // Example Firmware Entry:

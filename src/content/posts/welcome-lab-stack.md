@@ -76,4 +76,4 @@ Optimized `.svg` and EXIF-stripped `.webp` assets live under `src/assets/images/
 
 ## Comments Readiness
 
-Vanilla-JS Giscus comments are scaffolded in `src/components/Comments.astro` and mounted in `src/custom/PostEnd.astro`, guarded behind `src/data/giscus.ts` (`enabled: false`) until GitHub Discussions IDs are configured on the public repository.
+Vanilla-JS Giscus comments are enabled and theme-synced via GitHub Discussions (`src/data/giscus.ts`, `src/components/Comments.astro`, and `src/custom/PostEnd.astro`).

@@ -2,12 +2,12 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://personal-blog.pages.dev/",
+    url: "https://blog.salmanpy.workers.dev/",
     title: "Salman's Engineering Lab",
     description:
       "Public engineering portfolio and lab notebook covering hardware/firmware bring-up and AI tooling experiments.",
     author: "Salman P Y",
-    profile: "https://github.com/salmanpy04",
+    profile: "https://github.com/waves-salman",
     ogImage: "default-og.jpg",
     lang: "en",
     timezone: "Asia/Kolkata",
@@ -28,7 +28,7 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/salmanpy04" }],
+  socials: [{ name: "github", url: "https://github.com/waves-salman" }],
   shareLinks: [
     { name: "whatsapp", url: "https://wa.me/?text=" },
     { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },

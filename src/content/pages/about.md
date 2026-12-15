@@ -11,4 +11,4 @@ It documents hands-on work across three areas:
 - **Firmware & Embedded Systems**: Bare-metal drivers, timing-critical peripherals, and low-level tooling.
 - **AI Tooling & Automation**: Local developer workflows, structured evaluation harnesses, and reproducible publishing pipelines.
 
-You can browse featured builds on the [Projects](/projects) page or follow code and repositories on [GitHub](https://github.com/salmanpy04).
+You can browse featured builds on the [Projects](/projects) page or follow code and repositories on [GitHub](https://github.com/waves-salman).
