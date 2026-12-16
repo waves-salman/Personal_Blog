@@ -34,3 +34,6 @@ compose.override.yaml
 
 # Vault isolation staging folder
 _inbox/
+
+# Local-only Windows helper scripts
+*.local.bat

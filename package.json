@@ -14,7 +14,9 @@
     "astro": "astro",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run build",
+    "verify": "pnpm run check && astro preview --open"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",

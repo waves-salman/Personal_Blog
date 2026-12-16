@@ -14,4 +14,4 @@
 ## Engineering, Privacy & Publishing Guardrails
 - **Public repo hygiene**: Never commit `_inbox/`, unfinished `draft: true` posts, local machine paths (`C:\Users\...`), client/employer names, proprietary schematics, internal IP/MAC/serial data, or raw unoptimized photos with EXIF metadata.
 - **Config edits**: Always merge into `astro.config.ts`'s `unified(...)` processor and `integrations`—never overwrite AstroPaper's built-in plugins (`rehypeCallouts`, `rehypeInlineToc`, `rehypeTableWrapper`) or Shiki transformers.
-- **Verification**: Every change must pass `pnpm run build` (type-check + Astro static build + Pagefind indexing + `copy-pagefind.mjs`) cleanly on Windows before committing. Always ask before running `git commit` or `git push`.
+- **Verification**: Every change must pass `pnpm run check` (`eslint`, `prettier --check`, `astro check`, Astro static build, Pagefind indexing, and `copy-pagefind.mjs`; run `pnpm run format` if formatting fails) cleanly on Windows before committing. Always ask before running `git commit` or `git push`.

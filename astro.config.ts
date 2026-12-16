@@ -27,8 +27,16 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "viewport",
+  },
   integrations: [
-    mermaid({ autoTheme: true, enableLog: false }),
+    mermaid({
+      autoTheme: true,
+      enableLog: false,
+      mermaidConfig: { layout: "dagre" },
+    }),
     mdx(),
     sitemap({
       filter: page =>

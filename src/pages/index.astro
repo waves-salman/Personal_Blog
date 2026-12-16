@@ -6,14 +6,44 @@ import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
+import HeroTraceDivider from "@/components/HeroTraceDivider.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
-const { socials, posts: postsConfig } = config;
+const { site, socials, posts: postsConfig } = config;
+
+const socialLabels: Record<string, string> = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  x: "X",
+  mail: "Email",
+  whatsapp: "WhatsApp",
+  telegram: "Telegram",
+  facebook: "Facebook",
+  pinterest: "Pinterest",
+};
+
+const socialIcons = import.meta.glob<{
+  default: (_props: Record<string, unknown>) => unknown;
+}>("/src/assets/icons/socials/*.svg");
+
+const socialItems = await Promise.all(
+  socials.map(async ({ name, url, linkTitle }) => {
+    const mod = await socialIcons[`/src/assets/icons/socials/${name}.svg`]?.();
+    const Icon = mod?.default;
+    const label =
+      socialLabels[name] ?? name.charAt(0).toUpperCase() + name.slice(1);
+    const title =
+      linkTitle ??
+      (url.startsWith("mailto:") || name === "mail"
+        ? `Send an email to ${site.title}`
+        : `${site.title} on ${label}`);
+    return { url, label, title, Icon };
+  })
+);
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
@@ -33,49 +63,65 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        Engineering Lab
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
+    <section id="hero" class="relative isolate pt-8 pb-6 sm:pt-12 sm:pb-8">
+      <div
+        aria-hidden="true"
+        class="hero-grid pointer-events-none absolute inset-x-0 top-0 bottom-4 -z-10"
       >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
+      </div>
 
-      <p>
-        Public engineering portfolio and lab notebook documenting hardware and
-        firmware bring-up, signal integrity notes, and AI tooling experiments.
+      <h1 class="text-foreground text-4xl font-bold tracking-tight sm:text-5xl">
+        Hi, I'm Salman.
+      </h1>
+
+      <p class="text-foreground/85 mt-4 max-w-[60ch] text-base leading-relaxed">
+        Notes on hardware, firmware, and engineering tools.
       </p>
-      <p class="mt-2">
-        Browse the{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
+        <a
           href={getRelativeLocaleUrl(locale, "projects")}
+          class="group border-accent/60 bg-accent/10 text-foreground hover:border-accent hover:bg-accent/15 inline-flex items-center gap-2 rounded-md border px-3.5 py-2 font-medium transition-colors duration-200"
         >
-          projects showcase
-        </LinkButton>{" "}
-        or read recent lab notes below.
-      </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <Socials />
-          </div>
-        )
-      }
+          <span>Projects</span>
+          <IconArrowRight
+            class="text-accent size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:-rotate-180"
+          />
+        </a>
+
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {
+            socialItems.map(({ url, label, title, Icon }) => (
+              <LinkButton
+                href={url}
+                target={url.startsWith("mailto:") ? undefined : "_blank"}
+                rel={
+                  url.startsWith("mailto:") ? undefined : "noopener noreferrer"
+                }
+                class="text-muted-foreground hover:text-accent inline-flex items-center gap-1.5 py-1 font-medium transition-colors duration-200"
+                title={title}
+              >
+                {Icon && <Icon class="size-4 shrink-0 stroke-2" />}
+                <span>{label}</span>
+              </LinkButton>
+            ))
+          }
+
+          <LinkButton
+            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+            target="_blank"
+            class="text-muted-foreground hover:text-accent inline-flex items-center gap-1.5 py-1 font-medium transition-colors duration-200"
+            title="RSS Feed"
+          >
+            <IconRss class="size-4 shrink-0 stroke-2" />
+            <span>RSS</span>
+          </LinkButton>
+        </div>
+      </div>
+
+      <div class="mt-8 sm:mt-10">
+        <HeroTraceDivider />
+      </div>
     </section>
 
     {

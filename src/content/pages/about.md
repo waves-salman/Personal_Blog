@@ -1,14 +1,8 @@
 ---
 title: "About"
-description: "About Salman P Y's engineering portfolio and lab notebook."
+description: "About Salman P Y."
 ---
 
-This site is a public engineering portfolio and lab notebook by **Salman P Y**.
+Hi, I'm **Salman P Y**. I work on hardware, firmware, and practical engineering tools, and I use this site to write down architectures, benchmarks, and lessons from things I actually build and debug.
 
-It documents hands-on work across three areas:
-
-- **Hardware & Bring-Up**: PCB bring-up notes, power/signal integrity measurements, and bench debugging logs.
-- **Firmware & Embedded Systems**: Bare-metal drivers, timing-critical peripherals, and low-level tooling.
-- **AI Tooling & Automation**: Local developer workflows, structured evaluation harnesses, and reproducible publishing pipelines.
-
-You can browse featured builds on the [Projects](/projects) page or follow code and repositories on [GitHub](https://github.com/waves-salman).
+You can browse documented builds on the [Projects](/projects) page or read the latest write-ups under [Posts](/posts).

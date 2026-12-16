@@ -3,12 +3,9 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://blog.salmanpy.workers.dev/",
-    title: "Salman's Engineering Lab",
-    description:
-      "Public engineering portfolio and lab notebook covering hardware/firmware bring-up and AI tooling experiments.",
+    title: "Salman P Y",
+    description: "Notes on hardware, firmware, and engineering tools.",
     author: "Salman P Y",
-    profile: "https://github.com/waves-salman",
-    ogImage: "default-og.jpg",
     lang: "en",
     timezone: "Asia/Kolkata",
     dir: "ltr",
@@ -20,7 +17,7 @@ export default defineAstroPaperConfig({
   features: {
     lightAndDarkMode: true,
     dynamicOgImage: true,
-    showArchives: true,
+    showArchives: false,
     showBackButton: true,
     editPost: {
       enabled: false,
@@ -28,13 +25,15 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/waves-salman" }],
+  socials: [],
   shareLinks: [
+    {
+      name: "linkedin",
+      url: "https://www.linkedin.com/sharing/share-offsite/?url=",
+    },
+    { name: "x", url: "https://x.com/intent/post?url=" },
     { name: "whatsapp", url: "https://wa.me/?text=" },
-    { name: "facebook", url: "https://www.facebook.com/sharer.php?u=" },
-    { name: "x",        url: "https://x.com/intent/post?url=" },
     { name: "telegram", url: "https://t.me/share/url?url=" },
-    { name: "pinterest", url: "https://pinterest.com/pin/create/button/?url=" },
-    { name: "mail",     url: "mailto:?subject=See%20this%20post&body=" },
+    { name: "mail", url: "mailto:?subject=See%20this%20post&body=" },
   ],
 });

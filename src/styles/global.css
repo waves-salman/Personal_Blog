@@ -44,3 +44,16 @@
   overflow-y: hidden;
   padding-block: 0.25rem;
 }
+
+@utility hero-grid {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  mask-image: radial-gradient(
+    ellipse 85% 85% at 30% 45%,
+    #000 35%,
+    transparent 100%
+  );
+}
