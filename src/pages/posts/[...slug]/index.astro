@@ -76,7 +76,8 @@ const {
   hideToc,
 } = post.data;
 
-const { Content, headings } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const hasMath = remarkPluginFrontmatter?.hasMath === true;
 const tocHeadings = config.features.toc && !hideToc ? headings : [];
 
 let ogImageUrl: string | undefined;
@@ -107,6 +108,7 @@ const ogImage = ogImageUrl
   canonicalURL={canonicalURL}
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
+  hasMath={hasMath}
 >
   <Header />
 

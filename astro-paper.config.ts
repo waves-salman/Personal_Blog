@@ -25,7 +25,12 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [],
+  socials: [
+    {
+      name: "linkedin",
+      url: "https://www.linkedin.com/in/salman-py/",
+    },
+  ],
   shareLinks: [
     {
       name: "linkedin",

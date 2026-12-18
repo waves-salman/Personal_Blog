@@ -6,8 +6,10 @@
 - **Portfolio & Comments**: Lightweight `/projects` page backed by `src/data/projects.ts`; vanilla-JS Giscus comments live in `src/components/Comments.astro` (configured in `src/data/giscus.ts` and mounted via `src/custom/PostEnd.astro`).
 - **Styling**: Tailwind CSS v4 (`src/styles/global.css`). Keep custom CSS minimal and use AstroPaper's CSS variables (`--background`, `--foreground`, `--accent`, `--border`).
 - **Math & Diagrams**:
-  - Inline math: `$E = mc^2$`; display math: `$$...$$` (build-time via `remark-math` + `rehype-katex` inside `astro.config.ts`'s `unified(...)` processor). Escape literal currency dollars (`\$`) in prose so two prices in one paragraph don't trigger math mode.
-  - Diagrams: Fenced ` ```mermaid ` blocks (`astro-mermaid` with `autoTheme: true`; `attachCopyButtons()` in `src/pages/posts/[...slug]/index.astro` excludes `pre.mermaid`).
+  - Inline math: `$E = mc^2$`; display math: `$$...$$` (build-time via `remark-math` + `rehype-katex` inside `astro.config.ts`'s `unified(...)` processor). Escape literal currency dollars (`\$`) in prose so two prices in one paragraph don't trigger math mode. KaTeX CSS is not global: `rehypeMathFlag` sets `hasMath`, and `PostLayout.astro` links the stylesheet only on posts that render math.
+  - Diagrams: Fenced ` ```mermaid ` blocks are pre-rendered to inline SVG at build time by `rehype-mermaid` (Playwright Chromium; run `pnpm exec playwright install chromium` once per machine). No Mermaid JS ships to the browser; light/dark colours come from the `svg[id^="mermaid"]` overrides in `src/styles/global.css`. Prefer `flowchart TB` so diagrams stay legible in the 768px column.
+- **Headers**: Security headers (CSP, HSTS, etc.) and cache rules live in `public/_headers`. Adding a third-party script, iframe, or analytics beacon requires updating the CSP there.
+- **Fonts**: Served as `woff2` only via Astro's `fonts` config; add a weight only if a class actually uses it.
   - Schematics/waveforms/photos: Store optimized, EXIF-stripped `.svg` or `.webp` assets in `src/assets/images/<post-slug>/` and reference via relative Markdown paths (`../../assets/images/<post-slug>/<filename>`).
 - **Client-Side JS**: Keep client JS near zero—do not add React/Vue/heavy UI libraries. Any inline script (e.g., Giscus theme sync) must handle Astro `<ClientRouter />` soft navigations (`astro:page-load` / `astro:after-swap` / `data-astro-rerun`).
 

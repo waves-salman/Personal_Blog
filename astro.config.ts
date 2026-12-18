@@ -7,7 +7,7 @@ import {
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import mermaid from "astro-mermaid";
+import rehypeMermaid from "rehype-mermaid";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
@@ -19,6 +19,8 @@ import {
 } from "@shikijs/transformers";
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
+import { rehypeMathFlag } from "./src/utils/rehypeMathFlag";
+import { rehypeDiagramWrapper } from "./src/utils/rehypeDiagramWrapper";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -32,11 +34,6 @@ export default defineConfig({
     defaultStrategy: "viewport",
   },
   integrations: [
-    mermaid({
-      autoTheme: true,
-      enableLog: false,
-      mermaidConfig: { layout: "dagre" },
-    }),
     mdx(),
     sitemap({
       filter: page =>
@@ -58,13 +55,31 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath],
       rehypePlugins: [
+        // Render ```mermaid blocks to inline SVG at build time (headless
+        // Chromium via Playwright), so pages ship no Mermaid runtime JS.
+        // Colours are re-themed with CSS variables in global.css.
+        [
+          rehypeMermaid,
+          {
+            strategy: "inline-svg",
+            prefix: "mermaid",
+            mermaidConfig: {
+              theme: "neutral",
+              fontFamily: "ui-monospace, Consolas, monospace",
+              flowchart: { htmlLabels: false, useMaxWidth: true },
+            },
+          },
+        ],
+        rehypeDiagramWrapper,
         rehypeHeadingIds,
         rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
         rehypeKatex,
+        rehypeMathFlag,
       ],
     }),
+    syntaxHighlight: { type: "shiki", excludeLangs: ["math", "mermaid"] },
     shikiConfig: {
       themes: { light: "min-light", dark: "night-owl" },
       defaultColor: false,
@@ -86,9 +101,10 @@ export default defineConfig({
       cssVariable: "--font-google-sans-code",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
+      // 400/500/600/700 cover body, font-medium, prose strong, and headings.
+      weights: [400, 500, 600, 700],
       styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      formats: ["woff2"],
     },
   ],
   env: {

@@ -18,7 +18,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Multi-Document Engineering Suite Generator",
     summary:
-      "Offline Windows desktop tool (Python, PyWebView, Typst, PyInstaller) compiling 9 synchronized technical PDFs (90 pages) from one validated JSON state in ~153 ms warm.",
+      "Offline Windows desktop tool (Python, PyWebView, Typst, PyInstaller) that compiles 9 synchronized technical PDFs (90 pages) from one validated JSON file in about 0.1 s warm. Built with AI coding agents.",
     category: "ai-tooling",
     status: "active",
     tags: ["typst", "python", "pywebview", "automation"],
@@ -28,12 +28,12 @@ export const PROJECTS: Project[] = [
   {
     title: "Offline Expense Report Generator",
     summary:
-      "Lightweight 5-package desktop expense tool with live ~21 ms in-memory Typst PNG previews, atomic PDF exports, and automated pytest layout checks.",
+      "Lightweight 5-package desktop expense tool with ~19 ms in-memory Typst PNG previews, ~4 ms PDF exports, and automated pytest layout checks.",
     category: "ai-tooling",
     status: "active",
     tags: ["typst", "python", "pywebview", "pytest"],
     postSlug: "typst-ai-document-automation",
-    postHash: "one-blueprint-two-scales",
+    postHash: "what-i-built",
     postLinkLabel: "Case study",
   },
 ];

@@ -45,6 +45,59 @@
   padding-block: 0.25rem;
 }
 
+/*
+ * Build-time Mermaid SVGs (rehype-mermaid, inline-svg). Mermaid bakes the
+ * "neutral" theme colours into each SVG's own <style>, scoped by its id, so
+ * these overrides need !important to re-theme them with the site tokens and
+ * follow the light/dark toggle without any client-side JS.
+ */
+.diagram-wrapper {
+  margin-block: 1.75rem;
+  overflow-x: auto;
+
+  &:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px;
+  }
+}
+
+svg[id^="mermaid"] {
+  display: block;
+  margin-inline: auto;
+  height: auto;
+  /* Keep labels legible on phones; the wrapper scrolls horizontally. */
+  min-width: 600px;
+
+  & .node :is(rect, circle, ellipse, polygon, path) {
+    fill: color-mix(in srgb, var(--accent) 8%, var(--background)) !important;
+    stroke: var(--accent) !important;
+  }
+
+  & :is(.cluster rect) {
+    fill: color-mix(in srgb, var(--muted) 35%, transparent) !important;
+    stroke: var(--border) !important;
+  }
+
+  & :is(text, tspan, .nodeLabel, .edgeLabel, .label) {
+    fill: var(--foreground) !important;
+    color: var(--foreground) !important;
+  }
+
+  & :is(.flowchart-link, .edgePath .path, .relation) {
+    stroke: var(--muted-foreground) !important;
+  }
+
+  & :is(.marker, .arrowheadPath, marker path) {
+    fill: var(--muted-foreground) !important;
+    stroke: var(--muted-foreground) !important;
+  }
+
+  & :is(.edgeLabel, .edgeLabel rect, .labelBkg) {
+    background-color: var(--background) !important;
+    fill: var(--background) !important;
+  }
+}
+
 @utility hero-grid {
   background-image: radial-gradient(
     color-mix(in srgb, var(--foreground) 14%, transparent) 1px,

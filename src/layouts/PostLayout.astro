@@ -1,8 +1,11 @@
 ---
 import Layout from "./Layout.astro";
 import config from "@/config";
+// Emitted as a hashed asset (fonts included) but only linked on math posts.
+import katexCssUrl from "katex/dist/katex.min.css?url";
 
 type Props = {
+  hasMath?: boolean;
   title?: string;
   description?: string;
   ogImage?: string;
@@ -13,8 +16,15 @@ type Props = {
 
 const { site } = config;
 
-const { title, description, ogImage, canonicalURL, pubDatetime, modDatetime } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  canonicalURL,
+  pubDatetime,
+  modDatetime,
+  hasMath = false,
+} = Astro.props;
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -61,6 +71,8 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
         />
       )
     }
+
+    {hasMath && <link rel="stylesheet" href={katexCssUrl} />}
 
     <script
       type="application/ld+json"
