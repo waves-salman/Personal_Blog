@@ -30,9 +30,11 @@ const isEnabled =
   (function () {
     if (!document.querySelector(".giscus")) return;
 
+    // transparent_dark lets the site's own dark background show through,
+    // instead of GitHub's near-black panel.
     const getTheme = () =>
       document.documentElement.getAttribute("data-theme") === "dark"
-        ? "dark"
+        ? "transparent_dark"
         : "light";
 
     const syncGiscusTheme = () => {
