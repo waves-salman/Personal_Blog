@@ -7,7 +7,6 @@ import {
 import tailwindcss from "@tailwindcss/vite";
 import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
-import rehypeMermaid from "rehype-mermaid";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
@@ -21,6 +20,7 @@ import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import { rehypeMathFlag } from "./src/utils/rehypeMathFlag";
 import { rehypeDiagramWrapper } from "./src/utils/rehypeDiagramWrapper";
+import { rehypeMermaidCached } from "./src/utils/rehypeMermaidCached";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -55,14 +55,13 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath],
       rehypePlugins: [
-        // Render ```mermaid blocks to inline SVG at build time (headless
-        // Chromium via Playwright), so pages ship no Mermaid runtime JS.
-        // Colours are re-themed with CSS variables in global.css.
+        // Render ```mermaid blocks to inline SVG at build time, so pages ship
+        // no Mermaid runtime JS. SVGs are cached in src/assets/mermaid/ and
+        // committed, so hosted builds never need Chromium. Colours are
+        // re-themed with CSS variables in global.css.
         [
-          rehypeMermaid,
+          rehypeMermaidCached,
           {
-            strategy: "inline-svg",
-            prefix: "mermaid",
             mermaidConfig: {
               theme: "neutral",
               fontFamily: "ui-monospace, Consolas, monospace",

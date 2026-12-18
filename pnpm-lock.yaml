@@ -206,21 +206,24 @@ importers:
       dayjs:
         specifier: ^1.11.23
         version: 1.11.23
+      hast-util-from-html-isomorphic:
+        specifier: 2.0.0
+        version: 2.0.0
       katex:
         specifier: ^0.19.1
         version: 0.19.1
       lodash.kebabcase:
         specifier: ^4.1.1
         version: 4.1.1
+      mermaid-isomorphic:
+        specifier: 3.1.0
+        version: 3.1.0(playwright@1.66.0)
       rehype-callouts:
         specifier: ^2.2.0
         version: 2.2.0
       rehype-katex:
         specifier: ^7.0.1
         version: 7.0.1
-      rehype-mermaid:
-        specifier: ^3.0.0
-        version: 3.0.0(playwright@1.66.0)
       remark-collapse:
         specifier: ^0.1.2
         version: 0.1.2
@@ -2554,10 +2557,6 @@ packages:
   micromark@4.0.3:
     resolution: {integrity: sha512-oGYfQzHSG5dOMovQcJ3fyTmZlWAWpi0XA0sJwJs+i6OT88o1+Jtw/8z0CmdowSLxGhhFK89rQ/oXph/wN02PNw==}
 
-  mini-svg-data-uri@1.4.4:
-    resolution: {integrity: sha512-r9deDe9p5FJUPZAk3A59wGH7Ii9YrjjWw0jmw/liSbHl2CHiyXj6FcDXDu2K3TjVAXqiJdaw3xxwlZZr9E6nHg==}
-    hasBin: true
-
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -2845,14 +2844,6 @@ packages:
 
   rehype-katex@7.0.1:
     resolution: {integrity: sha512-OiM2wrZ/wuhKkigASodFoo8wimG3H12LWQaH8qSPVJn9apWKFSH3YOCtbKpBorTVw/eI7cuT21XBbvwEswbIOA==}
-
-  rehype-mermaid@3.0.0:
-    resolution: {integrity: sha512-fxrD5E4Fa1WXUjmjNDvLOMT4XB1WaxcfycFIWiYU0yEMQhcTDElc9aDFnbDFRLxG1Cfo1I3mfD5kg4sjlWaB+Q==}
-    peerDependencies:
-      playwright: '1'
-    peerDependenciesMeta:
-      playwright:
-        optional: true
 
   rehype-raw@7.0.0:
     resolution: {integrity: sha512-/aE8hCfKlQeA8LmyeyQvQF3eBiLRGNlfBJEvWH7ivp9sBqs7TNqBL5X3v157rM4IFETqDnIOO+z5M/biZbo9Ww==}
@@ -6187,8 +6178,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  mini-svg-data-uri@1.4.4: {}
-
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -6440,20 +6429,6 @@ snapshots:
       katex: 0.16.47
       unist-util-visit-parents: 6.1.0
       vfile: 6.0.3
-
-  rehype-mermaid@3.0.0(playwright@1.66.0):
-    dependencies:
-      '@types/hast': 3.0.5
-      hast-util-from-html-isomorphic: 2.0.0
-      hast-util-to-text: 4.0.3
-      mermaid-isomorphic: 3.1.0(playwright@1.66.0)
-      mini-svg-data-uri: 1.4.4
-      space-separated-tokens: 2.0.2
-      unified: 11.0.5
-      unist-util-visit-parents: 6.1.0
-      vfile: 6.0.3
-    optionalDependencies:
-      playwright: 1.66.0
 
   rehype-raw@7.0.0:
     dependencies:

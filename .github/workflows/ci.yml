@@ -16,7 +16,7 @@ jobs:
   build:
     name: Code standards & build
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
 
     steps:
       - name: "☁️ Checkout repository"
@@ -33,9 +33,6 @@ jobs:
 
       - name: "📦 Install dependencies"
         run: pnpm install --frozen-lockfile
-
-      - name: "🎭 Install Chromium for build-time Mermaid"
-        run: pnpm exec playwright install --with-deps chromium
 
       - name: "🔎 Lint code"
         run: pnpm run lint

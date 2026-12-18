@@ -8,7 +8,7 @@ Notes on hardware, firmware, and engineering tools.
 
 - **Framework:** [Astro 7](https://astro.build/) (static output) based on [AstroPaper](https://github.com/satnaing/astro-paper)
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Math & Diagrams:** Build-time KaTeX (`remark-math` + `rehype-katex`), Mermaid pre-rendered to theme-aware inline SVG at build time (`rehype-mermaid` + Playwright Chromium)
+- **Math & Diagrams:** Build-time KaTeX (`remark-math` + `rehype-katex`), Mermaid pre-rendered to theme-aware inline SVG (rendered locally with Playwright Chromium, cached in `src/assets/mermaid/`, so hosted builds need no browser)
 - **Search & Comments:** [Pagefind](https://pagefind.app/) static search and lazy-mounted [Giscus](https://giscus.app/) comments
 - **Hosting:** Cloudflare Workers Static Assets (`wrangler.jsonc` + `public/_headers`)
 
