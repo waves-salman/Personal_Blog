@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://blog.salmanpy.workers.dev/",
+    url: "https://blog.salmanpy.dev/",
     title: "Salman P Y",
     description: "Notes on hardware, firmware, and engineering tools.",
     author: "Salman P Y",

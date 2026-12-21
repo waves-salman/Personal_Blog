@@ -2,7 +2,7 @@
 
 Notes on hardware, firmware, and engineering tools.
 
-**Live site:** <https://blog.salmanpy.workers.dev/>
+**Live site:** <https://blog.salmanpy.dev/>
 
 ## Stack
 
