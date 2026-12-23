@@ -30,6 +30,11 @@ export default defineAstroPaperConfig({
       name: "linkedin",
       url: "https://www.linkedin.com/in/salman-py/",
     },
+    {
+      name: "mail",
+      url: "mailto:hello@salmanpy.dev",
+      linkTitle: "Email hello@salmanpy.dev",
+    },
   ],
   shareLinks: [
     {
