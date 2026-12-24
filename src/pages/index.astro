@@ -75,18 +75,25 @@ const homePath = getRelativeLocaleUrl(locale, "");
       </h1>
 
       <p class="text-foreground/85 mt-4 max-w-[60ch] text-base leading-relaxed">
-        Notes on hardware, firmware, and engineering tools.
+        Hardware, firmware, and engineering tools — CV and technical notes.
       </p>
 
       <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
         <a
-          href={getRelativeLocaleUrl(locale, "projects")}
+          href={getRelativeLocaleUrl(locale, "posts")}
           class="group border-accent/60 bg-accent/10 text-foreground hover:border-accent hover:bg-accent/15 inline-flex items-center gap-2 rounded-md border px-3.5 py-2 font-medium transition-colors duration-200"
         >
-          <span>Projects</span>
+          <span>Read Posts</span>
           <IconArrowRight
             class="text-accent size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 rtl:-rotate-180"
           />
+        </a>
+
+        <a
+          href={getRelativeLocaleUrl(locale, "cv")}
+          class="border-border text-foreground hover:border-accent hover:text-accent inline-flex items-center gap-2 rounded-md border px-3.5 py-2 font-medium transition-colors duration-200"
+        >
+          <span>View CV</span>
         </a>
 
         <div class="flex flex-wrap items-center gap-x-5 gap-y-2">

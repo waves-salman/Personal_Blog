@@ -3,7 +3,7 @@
 ## Project Architecture
 - **Framework**: Astro 7 (Static Output) using AstroPaper v7. Check `src/content.config.ts`, `astro-paper.config.ts`, and `astro.config.ts` before editing schema or site config.
 - **Content**: Blog posts live in `src/content/posts/`; static pages (such as `about.md`) live in `src/content/pages/`. The Tags nav link appears automatically once there are `MIN_POSTS_FOR_TAGS` (5) published posts (`src/components/Header.astro`); its absence below that is intended.
-- **Portfolio & Comments**: Lightweight `/projects` page backed by `src/data/projects.ts`; vanilla-JS Giscus comments live in `src/components/Comments.astro` (configured in `src/data/giscus.ts` and mounted via `src/custom/PostEnd.astro`).
+- **CV & Comments**: The structured CV lives at `/cv` (`src/pages/cv.astro`, backed by `src/data/cv.ts`, excluded from Pagefind via `data-pagefind-ignore="all"`); vanilla-JS Giscus comments live in `src/components/Comments.astro` (configured in `src/data/giscus.ts` and mounted via `src/custom/PostEnd.astro`).
 - **Styling**: Tailwind CSS v4 (`src/styles/global.css`). Keep custom CSS minimal and use AstroPaper's CSS variables (`--background`, `--foreground`, `--accent`, `--border`).
 - **Math & Diagrams**:
   - Inline math: `$E = mc^2$`; display math: `$$...$$` (build-time via `remark-math` + `rehype-katex` inside `astro.config.ts`'s `unified(...)` processor). Escape literal currency dollars (`\$`) in prose so two prices in one paragraph don't trigger math mode. KaTeX CSS is not global: `rehypeMathFlag` sets `hasMath`, and `PostLayout.astro` links the stylesheet only on posts that render math.
@@ -16,7 +16,8 @@
 ## Engineering, Privacy & Publishing Guardrails
 - **Public repo hygiene**: Never commit `_inbox/`, `.claude/` (local tooling), unfinished `draft: true` posts, local machine paths (`C:\Users\...`), client/employer names, proprietary schematics, internal IP/MAC/serial data, or raw unoptimized photos with EXIF metadata.
 - **Posts about work tools**: Describe them without employer, customer, or workplace specifics. Screenshots and sample PDFs come from a fake demo project, never real output (blurring leaks). Benchmark claims state the method, machine specs, and ranges; re-measure with the scripts in `_inbox/bench/` (use runs 2–3) rather than copying figures from another project's README.
-- **Editing a published post**: Bump `modDatetime` on substantial rewrites. Renaming a heading changes its anchor, so update any `postHash` in `src/data/projects.ts` that pointed at it.
+- **Public CV (`src/data/cv.ts`)**: Keep to standard public resume details (employers, titles, dates, education, general role descriptions, public email, LinkedIn); omit phone numbers, street addresses, client/customer names, and proprietary metrics. Never deploy placeholder entries.
+- **Editing a published post**: Bump `modDatetime` on substantial rewrites. Renaming a heading changes its anchor, so check any links from `/cv` (`postSlug` entries) or external sites that pointed at it.
 - **Config edits**: Always merge into `astro.config.ts`'s `unified(...)` processor and `integrations`—never overwrite AstroPaper's built-in plugins (`rehypeCallouts`, `rehypeInlineToc`, `rehypeTableWrapper`) or Shiki transformers.
 - **Verification**: Every change must pass `pnpm run check` (`eslint`, `prettier --check`, `astro check`, Astro static build, Pagefind indexing, and `copy-pagefind.mjs`; run `pnpm run format` if formatting fails) cleanly on Windows before committing. Always ask before running `git commit` or `git push`.
 

@@ -5,7 +5,7 @@
   "preview_urls": false,
   "routes": [
     {
-      "pattern": "blog.salmanpy.dev",
+      "pattern": "salmanpy.dev",
       "custom_domain": true
     }
   ],
